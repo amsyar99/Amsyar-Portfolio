@@ -264,7 +264,6 @@ main, .footer { position: relative; z-index: var(--z-content); }
 }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn:active, .icon-btn:active, .email-lens:active { transform: scale(.97); }
-.btn-sm { min-height: 42px; --pad-x: 16px; font-size: .875rem; }
 
 .btn-solid {
   color: var(--solid-ink);
@@ -326,8 +325,6 @@ main, .footer { position: relative; z-index: var(--z-content); }
 .nav-links a:hover { color: var(--ink); background: var(--glass); }
 .nav-links a[aria-current="true"] { color: var(--ink); background: var(--glass-strong); box-shadow: inset 0 1px 0 var(--rim-hi); }
 .nav-toggle { display: none; }
-.nav-cta { margin-left: 4px; }
-.nav-cta > span { white-space: nowrap; }
 
 /* Theme toggle: a glass knob sliding in a recessed track */
 .theme-toggle {
@@ -353,7 +350,7 @@ main, .footer { position: relative; z-index: var(--z-content); }
 [data-theme="light"] .theme-toggle:active .theme-knob { transform: translateX(22px); }
 
 /* ─── Hero ──────────────────────────────────────────────────────────────── */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + 40px) 0 clamp(36px, 5vh, 64px); }
+.hero { position: relative; overflow-x: clip; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + 40px) 0 clamp(36px, 5vh, 64px); }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto;
   column-gap: clamp(32px, 4.5vw, 72px); align-items: end;
@@ -679,8 +676,6 @@ main, .footer { position: relative; z-index: var(--z-content); }
   .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
   .theme-toggle { order: 1; margin-left: auto; }
-  .nav-cta { order: 2; }
-  .nav-cta-pre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .nav-links {
     position: absolute; top: calc(100% + 10px); left: 0; right: 0;
     flex-direction: column; gap: 2px; padding: 10px;
@@ -703,10 +698,15 @@ main, .footer { position: relative; z-index: var(--z-content); }
 }
 
 @media (max-width: 420px) {
-  .brand-name { display: none; }
-  .brand { padding-right: 2px; }
-  .nav-cta { --pad-x: 14px; }
   .hero-actions .btn { flex: 1 1 auto; }
+}
+
+/* Smallest phones (320–360): tighten the nav pill so name, toggle and menu
+   all fit with the pill's padding, and keep the email address on one line */
+@media (max-width: 360px) {
+  .nav { gap: 4px; padding-left: 8px; }
+  .nav-toggle { margin-left: 0; }
+  .email-lens { padding: 0 20px; font-size: .9375rem; }
 }
 
 /* ─── Reduced motion ────────────────────────────────────────────────────── */
