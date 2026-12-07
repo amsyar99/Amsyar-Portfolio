@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Local tooling (Claude Code, Impeccable review output)
+.claude/
+.impeccable/
+
+# Design notes kept locally
+DESIGN.md
+PRODUCT.md
+
+# Local backups of earlier versions
+_backup-*/
+
+# Node
+node_modules/
+package-lock.json
