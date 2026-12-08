@@ -528,8 +528,9 @@ main, .footer { position: relative; z-index: var(--z-content); }
 .motion-toggle .i-play, .motion-toggle[aria-pressed="true"] .i-pause { display: none; }
 .motion-toggle[aria-pressed="true"] .i-play { display: block; }
 
-.belts { display: grid; gap: 14px; margin-top: clamp(36px, 5vw, 64px); }
-.belt-row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; padding-left: max(var(--gutter), (100% - var(--container)) / 2); }
+/* Belts share the page container's width so the marquee sits centred like the other sections */
+.belts { display: grid; gap: 14px; margin-top: clamp(36px, 5vw, 64px); width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.belt-row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
 .belt-label {
   position: relative; z-index: 2; margin-right: -24px;
   padding: 14px 22px; border-radius: var(--r-pill);
@@ -550,6 +551,8 @@ main, .footer { position: relative; z-index: var(--z-content); }
   flex: none; width: 18px; height: 18px;
   background: var(--logo) center / contain no-repeat;
 }
+/* Wordmark logos are wide, so they get a wider box to read at the same size */
+.lg.wide { width: 30px; }
 .lg.mono {
   background: currentColor; opacity: .85;
   -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
